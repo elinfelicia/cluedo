@@ -12,6 +12,7 @@ const translations = {
     notesPlaceholder: 'Notes…',
     language: 'Language',
     tickHint: 'Tick off cards you know are not in the envelope.',
+    solution: 'Solution',
   },
   sv: {
     title: 'Detektivanteckningar',
@@ -24,6 +25,7 @@ const translations = {
     notesPlaceholder: 'Anteckningar…',
     language: 'Språk',
     tickHint: 'Bocka av kort du vet inte ligger i kuvertet.',
+    solution: 'Lösning',
   },
 } as const;
 

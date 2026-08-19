@@ -33,3 +33,9 @@ export const ROOMS: GameItem[] = [
 export function getItemName(item: GameItem, language: 'en' | 'sv'): string {
   return language === 'sv' ? item.sv : item.en;
 }
+
+/** Returns the id of the sole remaining unticked item, if all others in the category are ticked off. */
+export function getRemainingItemId(items: GameItem[], tickedOff: Set<string>): string | null {
+  const unticked = items.filter((item) => !tickedOff.has(item.id));
+  return unticked.length === 1 ? unticked[0].id : null;
+}

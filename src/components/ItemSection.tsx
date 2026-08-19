@@ -1,8 +1,9 @@
 import type { GameItem } from '../types';
 import type { Language } from '../types';
-import { getItemName } from '../data/gameData';
+import { getItemName, getRemainingItemId } from '../data/gameData';
 import { t } from '../i18n/translations';
 import { ToggleButton } from './ToggleButton';
+import { AutoResizeTextarea } from './AutoResizeTextarea';
 
 interface ItemSectionProps {
   titleKey: 'suspects' | 'weapons' | 'rooms';
@@ -23,14 +24,20 @@ export function ItemSection({
   onToggle,
   onNoteChange,
 }: ItemSectionProps) {
+  const solutionId = getRemainingItemId(items, tickedOff);
+
   return (
     <section className="item-section">
       <h3 className="section-title">{t(titleKey, language)}</h3>
       <ul className="item-list">
         {items.map((item) => {
           const ticked = tickedOff.has(item.id);
+          const isSolution = item.id === solutionId;
           return (
-            <li key={item.id} className={`item-row ${ticked ? 'ticked' : ''}`}>
+            <li
+              key={item.id}
+              className={`item-row ${ticked ? 'ticked' : ''} ${isSolution ? 'solution' : ''}`}
+            >
               <ToggleButton
                 className="tick-button"
                 pressed={ticked}
@@ -39,12 +46,14 @@ export function ItemSection({
               >
                 <span className="tick-box">{ticked ? '✕' : ''}</span>
               </ToggleButton>
-              <span className="item-name">{getItemName(item, language)}</span>
-              <input
-                type="text"
+              <span className="item-name">
+                {getItemName(item, language)}
+                {isSolution && <span className="solution-badge">{t('solution', language)}</span>}
+              </span>
+              <AutoResizeTextarea
                 className="item-note"
                 value={notes[item.id] ?? ''}
-                onChange={(e) => onNoteChange(item.id, e.target.value)}
+                onChange={(value) => onNoteChange(item.id, value)}
                 placeholder={t('notesPlaceholder', language)}
                 aria-label={`${getItemName(item, language)} notes`}
               />
